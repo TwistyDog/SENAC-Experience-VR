@@ -9,6 +9,7 @@
     <title>Programa de Aprendizagem | SENAC EXPERIENCE VR</title>
 
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/programa.css">
 </head>
 <body>
 
@@ -57,97 +58,129 @@
         </section>
 
         <section class="program-section">
-            <div class="section-heading">
-                <p class="eyebrow">SUA FORMAÇÃO PROFISSIONAL</p>
-                <h2>O que você desenvolverá durante o curso</h2>
+
+    <div class="section-heading">
+        <p class="eyebrow">SUA FORMAÇÃO PROFISSIONAL</p>
+
+        <h2>Explore as unidades curriculares</h2>
+
+        <p>
+            Escolha uma unidade curricular, responda ao desafio
+            e descubra o que você aprenderá durante o curso.
+        </p>
+    </div>
+
+    <div class="quiz-progress">
+        <div>
+            <strong id="completed-count">0 de 9</strong>
+            <span>unidades exploradas</span>
+        </div>
+
+        <div class="progress-track">
+            <div id="overall-progress"></div>
+        </div>
+    </div>
+
+    <div class="program-grid" id="uc-grid">
+        <!-- Os nove cartões serão criados pelo JavaScript -->
+    </div>
+
+</section>
+
+<!-- JANELA DO QUIZ -->
+
+<div class="quiz-backdrop" id="quiz-modal" hidden>
+
+    <section class="quiz-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="quiz-title">
+
+        <button
+            class="quiz-close"
+            id="quiz-close"
+            type="button"
+            aria-label="Fechar quiz">
+            ×
+        </button>
+
+        <div id="quiz-content">
+
+            <p class="eyebrow" id="quiz-category">
+                UNIDADE CURRICULAR
+            </p>
+
+            <div class="quiz-heading">
+                <span id="quiz-number">01</span>
+
+                <div>
+                    <h2 id="quiz-title">Título da unidade</h2>
+                    <p id="quiz-description"></p>
+                </div>
             </div>
 
-            <div class="program-grid">
-                <article class="program-item">
-                    <span>01</span>
-                    <h3>Levantamento de requisitos</h3>
-                    <p>
-                        Apoiar no levantamento de requisitos e 
-                        funcionalidade da aplicação, identificando
-                        necessidades e características dos sistemas.
-                    </p>
-                </article>
+            <div class="quiz-question-progress">
+                <span id="question-counter">Pergunta 1 de 2</span>
 
-                <article class="program-item">
-                    <span>02</span>
-                    <h3>Gestão de projetos de TI</h3>
-                    <p>
-                        Auxiliar na gestão de projetos de Tecnologia
-                        da Informação, acompanhando atividades e
-                        processos de desenvolvimento.
-                    </p>
-                </article>
-
-                <article class="program-item">
-                    <span>03</span>
-                    <h3>Programação orientada a objetos</h3>
-                    <p>
-                        Desenvolver aplicações utilizando os conceitos
-                        de programação orientada a objetos (POO).
-                    </p>
-                </article>
-
-                <article class="program-item">
-                    <span>04</span>
-                    <h3>Desing de interação e UI/UX</h3>
-                    <p>
-                        Elaborar desing de interação para aplicações
-                        multiplataforma, considerando a experiência
-                        e a usabilidade dos usuários.
-                    </p>
-                </article>
-
-                <article class="program-item">
-                    <span>05</span>
-                    <h3>Desenvolvimento Front-End</h3>
-                    <p>
-                        Desenvolver e organizar interfaces de usuário
-                        e elementos visuais para aplicações web.
-                    </p>
-                </article>
-
-                <article class="program-item">
-                    <span>06</span>
-                    <h3>Desenvolvimento Back-End</h3>
-                    <p>
-                        Programar aplicativos computacionais com
-                        integração de banco de dados para web.
-                    </p>
-                </article>
-
-                <article class="program-item">
-                    <span>07</span>
-                    <h3>Testes de Aplicações</h3>
-                    <p>
-                        Planejar e executar testes nas aplicações
-                        desenvolvidas, verificando seu funcionamento.
-                    </p>
-                </article>
-
-                <article class="program-item">
-                    <span>08</span>
-                    <h3>Manutenção de sistemas</h3>
-                    <p>
-                        Realizar atualizações e manutenção nas
-                        aplicações desenvolvidas.
-                    </p>
-                </article>
-
-                <article class="program-item">
-                    <span>09</span>
-                    <h3>Suporte ao usuário</h3>
-                    <p>
-                        Realizar operações de suporte junto ao usuário,
-                        auxiliando na utilização das aplicações.
-                    </p>
-                </article>
+                <div class="progress-track">
+                    <div id="question-progress"></div>
+                </div>
             </div>
-        </section>
+
+            <h3 id="question-text"></h3>
+
+            <div class="quiz-options" id="quiz-options">
+                <!-- Alternativas criadas pelo JavaScript -->
+            </div>
+
+            <div id="quiz-feedback" aria-live="polite"></div>
+
+            <button
+                class="primary-button quiz-next"
+                id="quiz-next"
+                type="button"
+                disabled>
+                CONFIRMAR RESPOSTA →
+            </button>
+
+        </div>
+
+        <!-- RESULTADO DA UNIDADE -->
+
+        <div id="quiz-result" hidden>
+
+            <div class="result-symbol">✓</div>
+
+            <p class="eyebrow">UNIDADE CURRICULAR CONCLUÍDA</p>
+
+            <h2 id="result-title"></h2>
+
+            <div class="result-image">
+                <img id="result-img" src="" alt="">
+                <span id="result-emoji"></span>
+            </div>
+
+            <h3>O que você fará durante o curso?</h3>
+
+            <p id="result-description"></p>
+
+            <div class="result-summary">
+                <strong>O que você acabou de aprender</strong>
+                <p id="result-learning"></p>
+            </div>
+
+            <button
+                class="primary-button quiz-next"
+                id="result-close"
+                type="button">
+                VOLTAR ÀS UNIDADES →
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
 
 
         <section class="integrator-section">
@@ -197,6 +230,8 @@
                 })
         </script>
     </main>
+
+    <script src="../js/programa.js"></script>
     
 </body>
 </html>
